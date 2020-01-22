@@ -89,10 +89,11 @@ You're ready to go!
 
 ## Using the Container
 
-For example, say you run through the setup and mount the directory `/Users/me/Documents/cs104/hw-username`.
+For example, choose to mount the directory `/Users/me/Documents/cs104/hw-username`.
 Next, on your local machine you create a file `test.cpp` with some C++ code and put it in that directory.
 You can use whatever editor you'd like, CLion, Xcode, Sublime, etc., but the most important part is that you can do work on your actual desktop, not the Docker container.
 To then go and compile that file, you'd do the following.
+
 On **macOS**:
 
 ```
