@@ -1,10 +1,8 @@
-## Details
-
 **Note: everything you need to use the CSCI 104 Docker image is provided in the [README](https://github.com/csci104/docker).**
 The `manage` script should handle standard use-scenarios for the docker environment.
 However, if you're looking to fix issues you're having with the system or are interested in how it works, the following sections provide a thorough explanation of the three main commands used to manage the container.
 
-### Starting the Image
+## Starting the Image
 
 Before we actually run a container with our image, we need to know where to mount the course material folder from.
 Locate wherever you cloned it to on your computer and get the full path.
@@ -37,7 +35,7 @@ After that, simply running that script in the command line will correctly run th
 
 **Note that you only need to run the Docker container once, as it will remain active in the background until you shut down your computer or manually stop it.**
 
-### Accessing the Command Line
+## Accessing the Command Line
 
 Finally, to access the command line of the container you've started, we want to use the `exec` command.
 We will add two options to make the command prompt usable:
@@ -51,7 +49,7 @@ Thus, the final command is:
 docker exec -it csci104 bash
 ```
 
-### Stopping the Image
+## Stopping the Image
 
 First, find the ID of the container you started by running `docker container ls`.
 In case you are for any reason running other containers, make sure to locate the one with image `csci104`.
