@@ -66,3 +66,10 @@ Or, if you ran the image with the `--name` flag, you can use its name:
 ```bash
 docker kill csci104
 ```
+
+## The Container File
+
+In order to keep track of the container we've spawned for ourselves, the `manage` script creates a file in the root of the `docker` repository called `.container`.
+When we `manage start`, that file is written with the ID the Docker service gives us, when we `manage shell`, that file is read for the ID to open a terminal in, and when we `manage kill` that file is read and deleted after the container has been killed.
+The downside of this system is that if a container is stopped (crash, host restart, etc.), the `.container` file won't be deleted, so when we go to do anything with `manage`, it will fail.
+Currently, this is handled relatively gracefully, but this is definitely something that could be improved in the future.
