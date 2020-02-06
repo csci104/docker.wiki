@@ -24,6 +24,10 @@ Before we get started, there are a couple things to mention.
     - Our examples will always use `username` as our example user. 
     - The directories `/Users/username/Documents/` on macOS and `C:\Users\username\Documents\` on Windows is where we'll be working on the respective platforms.
 
+Additionally, we suggest that you create a single `cs104` (or otherwise aptly-named) directory to contain all of your CSCI 104 files.
+This way you can mount the Docker container to one place and have access to anything you might want.
+We recommend that you **do not** mount a git repository, as this would prevent you from accessing other repositories from inside your container (as you should never clone a repository inside another repository).
+
 ## Cloning Docker
 
 We'll start off by navigating to our documents and cloning the Docker repository.
