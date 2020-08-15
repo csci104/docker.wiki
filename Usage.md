@@ -11,7 +11,7 @@ If you haven't done so already, **make sure that if you're on Windows you've con
 You can do this by running (from any path):
 
 ```
-/Users/username> git config --global core.autocrlf input
+C:\Users\username> git config --global core.autocrlf input
 ```
 
 ## Shell Notes
@@ -120,3 +120,12 @@ C:\Users\username\Documents\cs104\docker>
 
 You'll notice that the path you mounted always corresponds to `/work` inside the container.
 No matter where you set the mount point to in your file system, this is where it'll be accessible.
+
+## Using Git
+
+Every time you start and stop using the `manage` script, you're actually creating and destroying the Docker instance you're working with.
+While this sounds drastic, it's not so bad because the files you're working with aren't in the container's file system; they're in yours and Docker just has access to them.
+That said, there are a couple drawbacks to how this works.
+Namely, any files you create inside Docker that are not under the mounted directory (`/work` by default) are destroyed when you stop the container, and that includes SSH keys and git config.
+As a result, **you should always use git from your operating system's command line, and never from Docker**.
+Docker should generally just be used for development-related activities.
