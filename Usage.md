@@ -101,7 +101,7 @@ To then go and compile that file, you'd do the following.
 On **macOS**:
 
 ```
-/Users/username/Documents/cs104/docker$ ./manage shell
+/Users/username/Documents/cs104/docker$ ./manage.sh shell
 root@docker:/work$ g++ test.cpp -o test  # In the virtual machine compile test.cpp
 root@docker:/work$ ./test                # Run the binary
 root@docker:/work$ exit                  # Logout
