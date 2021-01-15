@@ -41,6 +41,7 @@ On **macOS**:
 
 On **Windows**:
 
+
 ```
 C:\Users\username> cd Documents\cs104
 C:\Users\username\Documents\cs104> git clone https://github.com/csci104/docker
@@ -59,6 +60,14 @@ On **macOS**:
 ```
 
 On **Windows**:
+
+If this is your first time running the setup script make sure you run this in an Admin PowerShell:
+
+```powershell
+# must execute this in admin powershell and select [A] to run scripts
+Set-ExecutionPolicy RemoteSigned
+```
+
 
 ```
 C:\Users\username\Documents\cs104> cd docker
