@@ -65,27 +65,21 @@ C:\Users\username\Documents\cs104> cd docker
 C:\Users\username\Documents\cs104\docker> .\windows\setup
 ```
 
-Assuming everything goes correctly, you'll see that the Docker container has been built and a manage script, `manage.sh` on macOS and `manage.bat` on Windows, has been placed inside the `docker` folder you're in.
-If you edit this file, you'll see that one of the first lines indicates the mount point by way of a `WORK` variable.
+Assuming everything goes correctly, you'll see that the Docker container has been downloaded and the `ch` utility is added to manage the environment. `ch` stores configuration in a file `.ch.yaml` that will appear on a Unix machine at `/Users/username/.ch.yaml` and on
+Windows at `C:\Users\username\.ch.yaml`.
+If you edit this file, you'll see that under `csci104.hostconfig.binds`, there's a line `/User/username/cs104:/work` or `C:\User\username\cs104:/work`. The path before the `:` is what is shared between your container and your local machine, it's where you'll keep your work for CSCI 104.
 Feel free to change this; it will take effect once you've `stop`ped and re`start`ed the container.
 
 ## Starting the Container
 
-Generally, **you should `start` the container once and leave it running in the background** so that you can open a shell (using `./manage.sh shell` or `.\manage shell`) whenever needed.
+Generally, **you should `start` the container once and leave it running in the background** so that you can open a shell (using `ch shell csci104`) whenever needed.
 While not in use it will incur minimal resource usage.
 Additionally, `stop`ping the image will completely erase any files in the container that are not under `/work`.
 
 Let's start the container.
-On **macOS**:
 
 ```
-/Users/username/Documents/cs104/docker$ ./manage.sh start
-```
-
-On **Windows**:
-
-```
-C:\Users\username\Documents\cs104\docker> manage start
+ch start csci104
 ```
 
 After this command completes, you should receive a message indicating that a container is running.
@@ -101,20 +95,20 @@ To then go and compile that file, you'd do the following.
 On **macOS**:
 
 ```
-/Users/username/Documents/cs104/docker$ ./manage.sh shell
+/Users/username/Documents/cs104/docker$ ch shell csci104
 root@docker:/work$ g++ test.cpp -o test  # In the virtual machine compile test.cpp
 root@docker:/work$ ./test                # Run the binary
-root@docker:/work$ exit                  # Logout
+root@docker:/work$ exit                  # Logout (you may have to run Ctrl-C if this hangs)
 /Users/username/Documents/cs104/docker$
 ```
 
 On **Windows**
 
 ```
-C:\Users\username\Documents\cs104\docker> manage shell
+C:\Users\username\Documents\cs104\docker> ch shell csci104
 root@docker:/work$ g++ test.cpp -o test  # In the virtual machine compile test.cpp
 root@docker:/work$ ./test                # Run the binary
-root@docker:/work$ exit                  # Logout
+root@docker:/work$ exit                  # Logout (you may have to run Ctrl-C if this hangs)
 C:\Users\username\Documents\cs104\docker>
 ```
 
@@ -123,7 +117,7 @@ No matter where you set the mount point to in your file system, this is where it
 
 ## Using Git
 
-Every time you start and stop using the `manage` script, you're actually creating and destroying the Docker instance you're working with.
+Every time you start and stop using the `ch` tool, you're actually creating and destroying the Docker instance you're working with.
 While this sounds drastic, it's not so bad because the files you're working with aren't in the container's file system; they're in yours and Docker just has access to them.
 That said, there are a couple drawbacks to how this works.
 Namely, any files you create inside Docker that are not under the mounted directory (`/work` by default) are destroyed when you stop the container, and that includes SSH keys and git config.
