@@ -1,5 +1,18 @@
 ## MacOS
 
+### ch command not found in new Terminals
+
+Problem: 
+
+After running the `./unix/setup.sh` script, you have to run `source ~/.bashrc` or `source ~/.zshrc` to use `ch`.
+
+Solution:
+
+This was a bug in the script that has since been fixed to use the [standard Unix shell startup file](http://hayne.net/MacDev/Notes/unixFAQ.html#shellStartup) `~/.profile`. Please run `git pull` in the repo and re-run `./unix/setup.sh`.
+
+
+
+
 ## Windows
 
 ### Error running setup script
