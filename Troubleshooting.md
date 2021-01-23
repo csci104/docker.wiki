@@ -1,3 +1,27 @@
+## General Issues
+
+### error creating container: container name already in use
+
+Problem:
+
+The environment was not shut down properly and you cannot restart the container. This seems to be an issue with only
+versions before `v0.0.10-beta`.
+
+```
+error creating container: Error response from daemon: Conflict. The container name "/csci104" is already in use by container
+```
+
+Solution:
+
+Shutdown the environment, remove the unused conflicting container(s) and start again.
+
+```
+docker stop csci104
+docker system prune -f
+ch start csci104
+```
+
+
 ## MacOS
 
 ### ch command not found in new Terminals
