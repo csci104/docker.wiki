@@ -57,6 +57,10 @@ Please do not use git commands in Docker since your SSH key is not persisted
 inside the container. Instead use your a normal terminal.
 
 
+### Editor shows errors but code compiles without errors
+
+You may also see `include errors detected for `#include "gtest/gtest.h"`. Please see the [Editors wiki](https://github.com/csci104/docker/wiki/Editors) for this issue.
+
 ## macOS Issues
 
 ### ch command not found
