@@ -61,6 +61,8 @@ inside the container. Instead use your a normal terminal.
 
 Problem:
 
+You cannot find your `hw-username` folder when running `ls` (list directory) in the Docker shell:
+
 ```bash
 ch shell csci104
 root@docker:/work$ ls
