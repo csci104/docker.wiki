@@ -1,6 +1,6 @@
 **Note: everything you need to use the CSCI 104 Docker image is provided in the [README](https://github.com/csci104/docker).**
 
-The `manage` script should handle standard use-scenarios for the docker environment.
+The `ch` command line tool should handle standard use-scenarios for the docker environment.
 However, if you're looking to fix issues you're having with the system or are interested in how it works, the following sections provide a thorough explanation of the three main commands used to manage the container.
 
 ## Starting the Image
@@ -67,9 +67,48 @@ Or, if you ran the image with the `--name` flag, you can use its name:
 docker kill csci104
 ```
 
-## The Container File
+## Container Helper Config File
 
-In order to keep track of the container we've spawned for ourselves, the `manage` script creates a file in the root of the `docker` repository called `.container`.
-When we `manage start`, that file is written with the ID the Docker service gives us, when we `manage shell`, that file is read for the ID to open a terminal in, and when we `manage kill` that file is read and deleted after the container has been killed.
-The downside of this system is that if a container is stopped (crash, host restart, etc.), the `.container` file won't be deleted, so when we go to do anything with `manage`, it will fail.
-Currently, this is handled relatively gracefully, but this is definitely something that could be improved in the future.
+In order to keep track of the container we've spawned for ourselves, `ch`
+creates an entry in your `.ch.yaml` file. a file in your "home" directory. On
+macOS this is usually at `/Users/Username/.ch.yaml`. On Windows, this file is
+usually at `C:\Users\Username\.ch.yaml`.
+
+This file stores the configuration data to start your environment, including
+where your csci104 work folder is located. When we `ch start csci104`, `ch`
+reads that file for the csci104 configuration and sends a request to the Docker
+API to create a container with those specifications.
+
+
+An example file with *only* the csci104 environment would look something like this:
+
+```yaml
+envs:
+  csci104:
+    buildopts: null
+    pullopts:
+      imagename: usccsci104/docker:20.04
+    hostconfig:
+      binds:
+      - C:\Users\Username\csci104:/work
+      securityopt:
+      - seccomp:unconfined
+      portbindings: {}
+      privileged: false
+      capadd:
+      - SYS_PTRACE
+    shell: /bin/bash
+```
+
+This file is written in [YAML](https://en.wikipedia.org/wiki/YAML) (a
+wonderfully recursive acronym for "YAML Ain't Markup Language") and is meant to
+be human readable and is a superset of JSON.
+
+The top level `envs` is before our list of environment mappings. The `csci104` environment has the following configuration items:
+
+* `buildopts`: the build options are `null` since we are not building a Dockerfile but instead using our `csci104` pre-built image on Dockerhub
+* `pullops`: this this mapping indicates we are pulling [this image](https://hub.docker.com/r/usccsci104/docker) from Dockerhub, which is built from our [Dockerfile](https://github.com/csci104/docker/blob/main/Dockerfile)
+* `hostconfig`: this section is what `ch` uses to run the container when you run `ch start csci104`
+* `binds`: this section is for a Docker [bind mount](https://docs.docker.com/storage/bind-mounts/) which "shares" a folder on your local machine to the virtualized csci104 environment where you run your code
+* `securityopt`, `capadd`: see the [starting the image](#starting-the-image) section for more about these options
+* `shell`: this is the shell to use when you run `ch shell csci104`

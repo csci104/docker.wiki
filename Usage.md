@@ -21,7 +21,7 @@ Before we get started, there are a couple things to mention.
 - All commands to be entered in a terminal will be prefaced by `/path$` for macOS and `/path>` for Windows.
     - Don't worry if this looks slightly different than your terminal prompt, which might include your username or machine name; ultimately only the path you're working in matters.
 - All paths used are examples, and should be replaced with the actual directories you're working with.
-    - Our examples will always use `username` as our example user. 
+    - Our examples will always use `username` as our example user.
     - The directories `/Users/username/Documents/` on macOS and `C:\Users\username\Documents\` on Windows is where we'll be working on the respective platforms.
 
 Additionally, we suggest that you create a single `cs104` (or otherwise aptly-named) directory to contain all of your CSCI 104 files.
@@ -107,7 +107,7 @@ On **macOS**:
 /Users/username/Documents/cs104/docker$ ch shell csci104
 root@docker:/work$ g++ test.cpp -o test  # In the virtual machine compile test.cpp
 root@docker:/work$ ./test                # Run the binary
-root@docker:/work$ exit                  # Logout (you may have to run Ctrl-C if this hangs)
+root@docker:/work$ exit                  # Logout (Ctrl+D also works)
 /Users/username/Documents/cs104/docker$
 ```
 
@@ -117,7 +117,7 @@ On **Windows**
 C:\Users\username\Documents\cs104\docker> ch shell csci104
 root@docker:/work$ g++ test.cpp -o test  # In the virtual machine compile test.cpp
 root@docker:/work$ ./test                # Run the binary
-root@docker:/work$ exit                  # Logout (you may have to run Ctrl-C if this hangs)
+root@docker:/work$ exit                  # Logout (Ctrl+D also works)
 C:\Users\username\Documents\cs104\docker>
 ```
 
