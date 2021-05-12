@@ -57,6 +57,57 @@ Please do not use git commands in Docker since your SSH key is not persisted
 inside the container. Instead use your a normal terminal.
 
 
+### Cannot find homework folder in Docker
+
+Problem:
+
+```bash
+ch shell csci104
+root@docker:/work$ ls
+
+root@docker:/work$
+```
+
+Solution:
+
+Make sure that you have moved your `hw-username` folder into your csci104 folder created in [Step 2: create a working directory](https://github.com/csci104/docker/tree/main#step-2-create-a-working-directory).
+
+You should also verify that your csci104 folder is mounted properly to the Docker container. Run the following command and verify that the path in `Volumes` is correct:
+
+**macOS**
+
+```bash
+$ ch list
+Name:   csci104
+        Image:  usccsci104/docker:20.04
+        Volume: /Users/Username/csci104:/work
+        SecOpt: seccomp:unconfined
+        CapAdd: SYS_PTRACE
+
+$ ls /Users/Username/csci104
+# this should be the folder that your hw-username is in
+```
+
+**Windows**
+
+```powershell
+> ch list
+Name:   csci104
+        Image:  usccsci104/docker:20.04
+        Volume: C:\Users\Username\csci104:/work
+        SecOpt: seccomp:unconfined
+        CapAdd: SYS_PTRACE
+
+> Get-ChildItem C:\Users\Username\csci104
+# this should be the folder that your hw-username is in
+```
+
+If this is the wrong path, you can try to fix this by rerunning the
+`./unix/setup.sh` or `.\windows\setup.ps1` scripts to re-enter the path.
+Alternatively, you could edit the path before `:/work` in your `.ch.yaml` if you
+know the right path and are feeling bold.
+
+
 ### Editor shows errors but code compiles without errors
 
 You may also see `include errors detected for `#include "gtest/gtest.h"`. Please see the [Editors wiki](https://github.com/csci104/docker/wiki/Editors#using-remote-containers-extension) for this issue.
