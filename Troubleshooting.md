@@ -23,8 +23,9 @@ Docker but have not started Docker Desktop. Make sure that you open the Docker
 Desktop application and see a green icon in the lower left side like the image
 below.
 
-<img src="https://user-images.githubusercontent.com/17013462/117899471-08e75800-b27c-11eb-88f4-72c8c4586630.png" width="550px">
-
+<div align="center">
+  <img src="https://user-images.githubusercontent.com/17013462/117899471-08e75800-b27c-11eb-88f4-72c8c4586630.png" width="550px">
+</div>
 
 ### Cannot connect to the Docker daemon. Is the docker daemon running?
 
