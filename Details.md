@@ -80,7 +80,7 @@ reads that file for the csci104 configuration and sends a request to the Docker
 API to create a container with those specifications.
 
 
-An example file with *only* the csci104 environment would look something like this:
+An example `.ch.yaml` file with a single csci104 environment would look something like this:
 
 ```yaml
 envs:
