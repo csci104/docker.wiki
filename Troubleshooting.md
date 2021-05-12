@@ -120,7 +120,10 @@ Error message:
 .\windows\setup.ps1 : File ... cannot be loaded because running scripts is disabled on this system.
 ```
 
-<img src="https://i.imgur.com/49bFr2y.png" width="700px" alt="Powershell Error"/>
+<div align="center">
+  <img src="https://i.imgur.com/49bFr2y.png" width="700px" alt="Powershell Error"/>
+</div>
+
 
 **Solution:**
 
@@ -136,7 +139,9 @@ Error:
 
 When installing and starting Docker, a window appears with **WSL 2 Installation Is Incomplete**.
 
-<img src="https://i.imgur.com/rDQ5VrH.png" width="500px" alt="WSL 2 Installation Is Incomplete"/>
+<div align="center">
+  <img src="https://i.imgur.com/rDQ5VrH.png" width="500px" alt="WSL 2 Installation Is Incomplete"/>
+</div>
 
 
 **Solution:**
@@ -151,7 +156,9 @@ Problem:
 
 Error screen appears when trying to launch Docker:
 
-<img src="https://i.imgur.com/0LoZbqE.png" width="500px" alt="Virtualization Must Be Enabled"/>
+<div align="center">
+  <img src="https://i.imgur.com/0LoZbqE.png" width="500px" alt="Virtualization Must Be Enabled"/>
+</div>
 
 Solution:
 
@@ -163,7 +170,9 @@ FYI. If you need to enter BIOS, save current status and reboot your computer fol
 
 Ensure you have Hyper-V enabled on your Windows Features. [This quick start](https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/enable-hyper-v) lists several way to do this. A quick way to check is opening Windows Features by pressing the Windows key and searching for "Features". Make sure `Hyper-V Management Tools` is checked.
 
-<img src="https://i.imgur.com/sr5OEec.png" width="500px" alt="Windows Features HyperV"/>
+<div align="center">
+  <img src="https://i.imgur.com/sr5OEec.png" width="500px" alt="Windows Features HyperV"/>
+</div>
 
 If you are having issues starting Docker and do not see the Hyper-V option in Windows Features, you may be running Windows 10 Home Edition and will need to upgrade to Windows 10 Pro, Enterprise, or Education (Build 15063 or later).
 
