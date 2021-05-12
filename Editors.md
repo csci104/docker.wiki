@@ -41,7 +41,7 @@ Open the Remote Explorer tab in VSCode on the left sidebar. Select "Containers" 
 
 If you are prompted to give a filepath, use the path: `/work`
 
-#### Step 3: Install C++ Extensions (Optional)
+#### Step 3: Install C++ Extensions (Recommended)
 
 Finally, you should make sure that you install C++ extensions in your container
 if you don't already have these extensions locally. A highly rated one would be:
